@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Surprise for My Sister</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--pink:#ed7298;--deep:#a63f69;--cream:#fffaf3;--ink:#302534}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:'DM Sans',sans-serif;color:var(--ink)}
+body{background:#f8edf0;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}
+.stage{min-height:100svh;display:none;position:relative;overflow:hidden;padding:28px 18px;align-items:center;justify-content:center;text-align:center;animation:appear .75s ease both}
+.stage.active{display:flex}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.paper{background:linear-gradient(145deg,#fffdf9,#fff2ef);background-image:radial-gradient(#f2dce2 .7px,transparent .7px);background-size:17px 17px}
+.card{width:min(520px,94vw);padding:34px 25px;border-radius:25px;background:rgba(255,255,255,.76);box-shadow:0 18px 60px #8d52631c;backdrop-filter:blur(8px);position:relative}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#d77c98;font-weight:700;margin-bottom:13px}
+h1,h2{font-family:'Playfair Display',serif;font-weight:600;margin:8px 0 14px}
+h1{font-size:clamp(35px,8vw,58px);line-height:1.08}
+h2{font-size:clamp(28px,6vw,40px)}
+p{line-height:1.7;color:#776a72;font-size:14px}
+.script{font-family:'Playfair Display',serif;font-style:italic;color:#c65f85}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:19px;padding:13px 25px;border-radius:999px;background:linear-gradient(100deg,#e96891,#cf5782);color:white;font-weight:700;font-size:13px;box-shadow:0 8px 20px #dc6c943b;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 25px #dc6c9450}
+.btn.gold{background:linear-gradient(100deg,#f6cf62,#e9ae36);color:#654b24}
+.small-note{font-size:11px;color:#b28c9a;margin-top:18px}
+.envelope{width:min(330px,78vw);height:205px;margin:25px auto 15px;position:relative;background:#f4d6ca;border-radius:10px;box-shadow:0 18px 32px #81545a25;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#e8b7ad 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49%,#edc4b8 50%) right/50% 100% no-repeat}
+.envelope:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70%;background:linear-gradient(145deg,transparent 49%,#f0c8bd 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49%,#f6d9cf 50%) right/50% 100% no-repeat}
+.seal{position:absolute;z-index:2;left:50%;top:48%;transform:translate(-50%,-50%);font-size:38px;filter:drop-shadow(0 4px 3px #a56a6a33)}
+.tiny-heart{position:absolute;color:#ed8aa5;opacity:.65;font-size:22px;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-15px) rotate(10deg)}}
+#darkroom{background:radial-gradient(ellipse at center,#282442,#090b20 75%);color:white}
+#darkroom p{color:#c5c1db}
+#darkroom .card{background:transparent;box-shadow:none}
+#darkroom h1{color:#fff}
+#darkroom .script{color:#f5d47a}
+.glow{font-size:60px;filter:drop-shadow(0 0 20px #f8d878);margin:8px}
+#birthday{background:linear-gradient(160deg,#fff9f2,#ffe9ed 70%,#f8dce7)}
+.balloons{font-size:44px;letter-spacing:8px;margin:8px 0}
+.bear{font-size:88px;line-height:1.2;filter:drop-shadow(0 8px 5px #8b596022)}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:7px;height:13px;background:#f3a5b8;border-radius:2px;animation:fall 7s linear infinite}
+.confetti i:nth-child(3n){background:#f4d17b}.confetti i:nth-child(4n){background:#a9cbb9}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg)}}
+.cake-wrap{margin:24px auto 12px;width:260px;position:relative}
+.cake{font-size:130px;line-height:1.2;filter:drop-shadow(0 10px 7px #9c657033)}
+.knife{font-size:35px;position:absolute;right:15px;top:18px;transform:rotate(-25deg)}
+.cake-slice{font-size:35px;position:absolute;right:0;bottom:15px;display:none;animation:slide .8s ease}
+@keyframes slide{to{transform:translate(35px,10px) rotate(15deg)}}
+#wish{background:linear-gradient(145deg,#fffaf5,#f9e4eb)}
+.wish-stars{font-size:45px;letter-spacing:12px;margin:15px}
+#memories{background:linear-gradient(145deg,#fff9f1,#f8e6eb)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px auto;max-width:410px}
+.memory{min-height:125px;border-radius:15px;background:linear-gradient(145deg,#f6d8df,#f5e6d0);display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 8px 20px #87536516;padding:12px}
+.memory:nth-child(2){background:linear-gradient(145deg,#e8dff5,#f7e2df)}
+.memory:nth-child(3){background:linear-gradient(145deg,#f7e7c8,#f4cdd9)}
+.memory:nth-child(4){background:linear-gradient(145deg,#dcece4,#f5e5d9)}
+.memory span{font-size:37px}.memory small{margin-top:8px;color:#806b76;font-size:11px}
+#letter{background:linear-gradient(145deg,#f8e8ed,#fff9f1)}
+.letter-paper{max-width:510px;width:min(510px,94vw);padding:35px 28px;background:#fffdf8;border-radius:5px;box-shadow:0 12px 45px #81526320;text-align:left;position:relative}
+.letter-paper:before{content:"";position:absolute;inset:12px;border:1px solid #f1d9df;pointer-events:none}
+.letter-paper h2{text-align:center;font-size:31px}
+.letter-paper p{color:#75646c;font-family:'Playfair Display',serif;font-size:14px;line-height:1.9}
+.signature{text-align:right;color:#c45f84;font-family:'Playfair Display',serif;font-style:italic;font-size:18px;margin-top:22px}
+.gratitude{margin:22px 0;padding:20px 17px;border:2px solid #d95c83;border-radius:15px;background:linear-gradient(145deg,#fff0f4,#ffe3eb);box-shadow:0 8px 22px #c34c7624;text-align:center}
+.gratitude-icon{font-size:30px;margin-bottom:7px}
+.gratitude-title{font-size:12px;letter-spacing:1.3px;font-weight:900;color:#a52e59;line-height:1.5}
+.gratitude p{font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.75;color:#73364e;margin:10px 0}
+.gratitude strong{font-weight:900;color:#842044}
+
+#final{background:radial-gradient(ellipse at top,#fff4e7,#f7dce7 70%)}
+.final-bear{font-size:95px;animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.footer{position:absolute;bottom:14px;left:0;right:0;font-size:10px;color:#bb9ca8;letter-spacing:1px}
+.back{position:absolute;top:18px;left:18px;background:#ffffffa8;color:#986b7c;padding:8px 13px;border-radius:30px;font-size:11px}
+@media(max-width:420px){.card{padding:28px 18px}.envelope{height:180px}.gallery{gap:8px}.memory{min-height:110px}}
+</style>
+</head>
+<body>
+   <audio id="bgMusic" autoplay loop preload="auto">
+    <source src="./birthday-song.mp3" type="audio/mpeg">
+</audio>
+<section class="stage active paper" id="intro">
+ <span class="tiny-heart" style="left:9%;top:15%">♡</span><span class="tiny-heart" style="right:12%;top:22%;animation-delay:1s">♥</span><span class="tiny-heart" style="left:17%;bottom:18%;animation-delay:2s">✿</span>
+ <div class="card">
+  <div class="kicker">a little surprise for my amazing sister</div>
+  <h1>My sister deserves<br><span class="script">the sweetest surprise!</span></h1>
+  <p>A little birthday magic for the one who makes our family brighter.</p>
+  <div class="envelope"><div class="seal">💌</div></div>
+  <button class="btn" onclick="go('darkroom')">Open your surprise <span>♡</span></button>
+  <div class="small-note">Made with sibling love, just for you ✨</div>
+ </div>
+ <div class="footer">YOUR SPECIAL DAY • FROM YOUR SIBLING</div>
+</section>
+
+<section class="stage" id="darkroom">
+ <div class="card">
+  <div class="glow">🌙</div><div class="kicker" style="color:#aaa2d0">pssst...</div>
+  <h1>Suganthi's special<br><span class="script">moment is here.</span></h1>
+  <p>Let's make this birthday unforgettable!</p>
+  <button class="btn gold" onclick="go('birthday')">Turn on the lights ✨</button>
+ </div>
+</section>
+
+<section class="stage" id="birthday">
+ <div class="confetti" id="confetti"></div>
+ <div class="card">
+  <div class="kicker">cake time!</div>
+  <div class="balloons">🎈 🎈 🎈</div>
+  <div class="bear">🧸</div>
+  <h1>Happy Birthday<br><span class="script" id="personName">Aanya</span> 🎂</h1>
+  <p>Dear sister, may your year be filled with laughter,<br>big dreams, good health and beautiful memories.</p>
+  <button class="btn" onclick="go('cake')">Let's celebrate! ♡</button>
+ </div>
+ <div class="footer">HAPPY BIRTHDAY, SUGANTHI</div>
+</section>
+
+<section class="stage paper" id="cake">
+ <button class="back" onclick="go('birthday')">← Back</button>
+ <div class="card">
+  <div class="kicker">cake time ✨</div><h2>Make the first cut</h2>
+  <p>Make a wish, birthday girl! You deserve all the happiness in the world.</p>
+  <div class="cake-wrap"><div class="cake" id="cakeEmoji">🎂</div><div class="knife">🔪</div><div class="cake-slice" id="slice">🍰</div></div>
+  <button class="btn" id="cutBtn" onclick="cutCake()">Make the first cut ⭐</button>
+  <p class="small-note" id="cutNote">Sister's birthday cake tastes extra sweet! 💗</p>
+ </div>
+</section>
+
+<section class="stage" id="wish">
+ <div class="card">
+  <div class="wish-stars">✨ 🌙 ✨</div>
+  <div class="kicker">one little wish</div>
+  <h1>Close your eyes...</h1>
+  <div class="bear">🧸</div>
+  <p>Close your eyes and make a big wish.<br>Your little brother is cheering for you always!</p>
+  <button class="btn gold" onclick="go('memories')">I made my wish ✨</button>
+ </div>
+</section>
+
+<section class="stage" id="memories">
+ <div class="card">
+  <div class="kicker">sisterhood • smiles • memories</div>
+  <h2>A sister like you<br><span class="script">makes life brighter.</span></h2>
+  <div class="gallery">
+   <div class="memory"><span>🌷</span><small>our happy moments</small></div>
+   <div class="memory"><span>🧸</span><small>partners in fun</small></div>
+   <div class="memory"><span>🌅</span><small>dream big, sis</small></div>
+   <div class="memory"><span>💗</span><small>sibling love, always</small></div>
+  </div>
+  <p>From silly laughs to unforgettable days, I'm lucky to have you as my sister.</p>
+  <button class="btn" onclick="go('letter')">A note for my sister 💌</button>
+ </div>
+</section>
+
+<section class="stage" id="letter">
+ <div class="letter-paper">
+  <div class="kicker" style="text-align:center">a little note from your sibling</div>
+  <h2>To my wonderful sister, <span class="script" id="letterName">Suganthi</span>,</h2>
+  <p>Happy Birthday, Suganthi! I'm so lucky to have you as my sister. Thank you for the laughter, memories, and all the little things that make our family special.</p>
+  <p>I hope you always stay happy, confident, and strong. Keep chasing your dreams, smiling through every season, and being your wonderful self. No matter how much we tease each other, I'll always be cheering you on.</p>
+  <p>Wishing you good health, success, and countless reasons to smile this year. Have the best birthday, sis!</p>
+  <div class="gratitude">
+   <div class="gratitude-icon">❤️</div>
+   <div class="gratitude-title">I WILL NEVER FORGET WHAT YOU DID FOR ME</div>
+   <p><strong>During my chemotherapy journey, when life was difficult and I needed strength, YOU STOOD BY ME AND HELPED ME MORE THAN WORDS CAN EVER EXPRESS.</strong></p>
+   <p><strong>Your care, support, encouragement, and the way you were there for me meant everything. I will carry that gratitude in my heart forever. I am truly blessed to have you as my sister, Suganthi.</strong></p>
+  </div>
+  <div class="signature">With sibling love, always ♡</div>
+  <div style="text-align:center"><button class="btn" onclick="go('final')">One last surprise ✨</button></div>
+ </div>
+</section>
+
+<section class="stage" id="final">
+ <div class="card">
+  <div class="final-bear">🧸💐</div>
+  <div class="kicker">one last wish for my sister...</div>
+  <h1>Happy Birthday,<br><span class="script" id="finalName">Aanya</span>! 🎉</h1>
+  <p>May all your dreams come true, Suganthi.<br>So proud to call you my sister!</p>
+  <div style="font-size:35px;margin:15px">🎂 💖 🎈</div>
+  <button class="btn" onclick="restart()">Replay your surprise ↻</button>
+ </div>
+ <div class="footer">MADE WITH SIBLING LOVE ♡</div>
+</section>
+
+<script>
+
+    const bgMusic = document.getElementById("bgMusic");
+
+function startBackgroundMusic() {
+    bgMusic.play().catch(() => {
+        console.log("Waiting for user interaction to play music.");
+    });
+}
+
+window.addEventListener("load", startBackgroundMusic);
+
+document.addEventListener(
+    "pointerdown",
+    startBackgroundMusic,
+    { once: true }
+);
+
+const stages=[...document.querySelectorAll('.stage')];
+function go(id){
+ stages.forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='birthday') makeConfetti();
+}
+function cutCake(){
+ document.getElementById('slice').style.display='block';
+ document.getElementById('cutBtn').textContent='Continue the surprise ♡';
+ document.getElementById('cutBtn').onclick=()=>go('wish');
+ document.getElementById('cutNote').textContent='Yay! The cake is ready. Your wish is next! 💗';
+}
+function makeConfetti(){
+ const box=document.getElementById('confetti');
+ if(box.childElementCount)return;
+ for(let i=0;i<35;i++){
+  const bit=document.createElement('i');
+  bit.style.left=Math.random()*100+'%';
+  bit.style.animationDelay=(Math.random()*6)+'s';
+  bit.style.animationDuration=(5+Math.random()*5)+'s';
+  box.appendChild(bit);
+ }
+}
+function restart(){
+ document.getElementById('slice').style.display='none';
+ document.getElementById('cutBtn').textContent='Make the first cut ⭐';
+ document.getElementById('cutBtn').onclick=cutCake;
+ document.getElementById("cutNote").textContent="Sister's birthday cake tastes extra sweet! 💗";
+ go('intro');
+}
+// Personalize the recipient name here:
+const recipient='Suganthi';
+['personName','letterName','finalName'].forEach(id=>document.getElementById(id).textContent=recipient);
+</script>
+</body>
+</html>
